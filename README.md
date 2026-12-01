@@ -28,7 +28,7 @@ Add a rule to a repository's own `renovate.json` only when that rule is unique t
 | Lock file maintenance | A weekly PR refreshes lock files, so transitive dependencies stay current. The release age does not apply here: the package manager picks the versions, so Renovate has no release date to check. Read the versions it changes, and wait to merge until each is five days old |
 | Limits | At most 2 new PRs an hour and 10 open at once |
 | Vulnerability PRs | Off. Dependabot security updates open security fixes, so each fix gets one PR |
-| Automerge | Patch and minor updates merge once every check on the branch has passed; Renovate does the merge, not GitHub's auto-merge. Majors, digest-only updates and lock file maintenance wait for a person. A repository with no CI on pull requests merges nothing by itself. A check that is skipped counts as passed |
+| Automerge | Patch and minor updates merge once every check on the branch has passed; Renovate does the merge, not GitHub's auto-merge. Majors, digest-only updates and lock file maintenance wait for a person. melange, apko and crane updates wait for a person, because only publish workflows run them. A repository with no CI on pull requests merges nothing by itself. A check that is skipped counts as passed |
 
 ## Change it
 

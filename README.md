@@ -1,6 +1,6 @@
 # renovate-config
 
-The shared [Renovate](https://docs.renovatebot.com/) preset for our public repositories.
+The shared [Renovate](https://docs.renovatebot.com/) preset for our repositories.
 
 ## Use it
 

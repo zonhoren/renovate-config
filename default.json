@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Shared Renovate policy for public repositories. Version updates only: security fixes come from Dependabot security updates, so Renovate's own vulnerability PRs are off.",
+  "description": "Shared Renovate policy for our repositories. Version updates only: security fixes come from Dependabot security updates, so Renovate's own vulnerability PRs are off.",
   "extends": ["config:best-practices"],
   "timezone": "America/Toronto",
   "schedule": ["* * * * 1"],

@@ -13,6 +13,7 @@
     "enabled": false
   },
   "osvVulnerabilityAlerts": false,
+  "platformAutomerge": false,
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["* * * * 1"]
@@ -65,6 +66,11 @@
       "description": "Label major updates so they can be found with label:dependency/major",
       "matchUpdateTypes": ["major"],
       "addLabels": ["dependency/major"]
+    },
+    {
+      "description": "Merge patch and minor updates once every check on the branch has passed. platformAutomerge is off above so Renovate itself waits for all checks: GitHub's own auto-merge waits only for checks that branch protection requires. A branch with no check of its own stays open, because Renovate's passing checks do not count (internalChecksAsSuccess is off)",
+      "matchUpdateTypes": ["patch", "minor"],
+      "automerge": true
     },
     {
       "description": "Keep the 5-day release age for every version update. config:best-practices brings security:minimumReleaseAgeNpm, whose package rule sets npm to 3 days and would override the top-level minimumReleaseAge. Pins, lock file maintenance and replacements are left out: they carry no release timestamp, and Renovate's own rules set their age to null",

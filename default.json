@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Shared Renovate policy for our repositories. Version updates only: security fixes come from Dependabot security updates, so Renovate's own vulnerability PRs are off.",
+  "description": "Shared Renovate policy for our repositories. Version updates plus security fixes: Renovate opens its own vulnerability PRs (GitHub alerts and OSV), so no repository depends on Dependabot security updates being on.",
   "extends": ["config:best-practices"],
   "timezone": "America/Toronto",
   "schedule": ["* * * * 1"],
@@ -10,9 +10,10 @@
   "minimumReleaseAge": "5 days",
   "internalChecksFilter": "strict",
   "vulnerabilityAlerts": {
-    "enabled": false
+    "enabled": true,
+    "labels": ["dependencies", "security"]
   },
-  "osvVulnerabilityAlerts": false,
+  "osvVulnerabilityAlerts": true,
   "platformAutomerge": false,
   "rebaseWhen": "conflicted",
   "lockFileMaintenance": {
@@ -53,6 +54,12 @@
     }
   ],
   "packageRules": [
+    {
+      "description": "Update indirect Go modules too. Renovate skips them by default, and the vulnerable x/crypto, x/net and grpc of a provider repository were all '// indirect', so nothing fixed 18 open alerts",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["indirect"],
+      "enabled": true
+    },
     {
       "description": "Group every patch update into one PR",
       "matchUpdateTypes": ["patch"],

@@ -40,6 +40,14 @@ npm run validate
 
 The `validate` workflow runs the same check on every push and pull request. An invalid preset stops Renovate in every repository that extends it.
 
+`validate` proves only that the config parses, not that a rule raises an update. To see what Renovate would do, run it on a clone of the repository that extends the preset, and read the log for `pendingChecks` and `releaseTimestamp`:
+
+```sh
+LOG_LEVEL=debug npx renovate --platform=local --dry-run=lookup
+```
+
+The hosted app runs on its own cadence. Ticking the rebase/retry checkbox of any Renovate pull request, a merged one included, has made it run within a minute.
+
 This repository keeps policy only: never add credentials, tokens or internal hostnames.
 
 ## Licence
